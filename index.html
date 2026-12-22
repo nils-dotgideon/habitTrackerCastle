@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f1914" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>BurgChronik – Stronghold Habit Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Stronghold Status Bar -->
+    <header class="top-bar">
+      <div class="rank-badge" id="top-rank-btn" title="Rang & Fortschritt">
+        <span class="crest" id="rank-crest">🛡️</span>
+        <div>
+          <div id="rank-name">Baron</div>
+          <div class="rank-sub" id="rank-map-size">24×24</div>
+        </div>
+      </div>
+      <div class="resources-row">
+        <span class="buff-pill" id="top-buff-pill">✨</span>
+        <div class="res-pill gold" id="res-gold"><i class="gold-coin" aria-hidden="true"></i> <span>500</span></div>
+        <div class="res-pill" id="res-granary" title="Kornspeicher (Nahrung)">🌾 <span>0/50</span></div>
+        <div class="res-pill" id="res-stockpile" title="Vorratslager (Rohstoffe)">🪵 <span>0/70</span></div>
+      </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Main Views -->
+    <main class="view-container">
+      <!-- TRACKER VIEW -->
+      <section class="view active" id="view-tracker">
+        <div class="parchment-card" style="padding:10px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.86rem; font-weight:bold;">
+            <span id="daily-goal-label" style="cursor:pointer;" title="Tippen zum Ändern">🎯 Heute: 0 / 60 Min</span>
+            <span id="streak-badge" style="color:#a83232;">🔥 0 Tage</span>
+          </div>
+          <div class="xp-bar-wrap" style="height:8px; margin-top:6px;">
+            <div class="xp-bar-fill" id="daily-goal-fill" style="width:0%"></div>
+          </div>
+          <div id="week-chart" style="display:flex; align-items:flex-end; justify-content:space-between; gap:6px; height:44px; margin-top:10px; padding-top:4px; border-top:1px dashed rgba(139,106,62,0.3);"></div>
+        </div>
+
+        <div class="parchment-card">
+          <h2 class="card-title">
+            <span>⏳ Aktivität stoppen</span>
+            <span id="active-act-badge" style="font-size:0.82rem; color:#614b34;"></span>
+          </h2>
+          <div class="timer-display" id="timer-display">00:00</div>
+          <div class="timer-sub" id="timer-sub">Wähle eine Aktivität und starte die Zeit</div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-timer-toggle">▶ Start</button>
+            <button class="btn btn-gold" id="btn-timer-finish" disabled>✓ Abschließen</button>
+            <button class="btn btn-secondary" id="btn-timer-reset" disabled>↺</button>
+            <button class="btn btn-secondary" id="btn-manual-log" title="Zeit nachtragen">✍️</button>
+          </div>
+        </div>
+
+        <div class="parchment-card">
+          <h2 class="card-title">
+            <span>📜 Aktivitäten & Gebäude-Level</span>
+          </h2>
+          <div class="activity-grid" id="activity-grid"></div>
+        </div>
+
+        <div class="parchment-card">
+          <h2 class="card-title">
+            <span>👑 Rang-Fortschritt</span>
+            <span id="xp-label" style="font-size:0.78rem; color:#614b34;">0 / 200 XP</span>
+          </h2>
+          <div id="next-rank-info" style="font-size:0.82rem; color:#4a3622;"></div>
+          <div class="xp-bar-wrap">
+            <div class="xp-bar-fill" id="xp-bar-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="parchment-card">
+          <h2 class="card-title">
+            <span>🕰️ Letzte Einträge</span>
+            <button class="btn btn-secondary btn-sm" id="btn-open-backup">💾 Backup</button>
+          </h2>
+          <div class="session-list" id="session-list">
+            <div style="font-size:0.82rem; color:#614b34;">Noch keine abgeschlossenen Aktivitäten.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CASTLE GAME VIEW -->
+      <section class="view" id="view-castle">
+        <div class="castle-stage">
+          <canvas id="castle-canvas"></canvas>
+
+          <div class="scribe-widget" id="scribe-widget" title="Schreiber-Übersicht & Beliebtheit">
+            <div class="scribe-face" id="scribe-face">😊</div>
+            <div class="scribe-stats">
+              <div class="scribe-pop" id="scribe-pop">75</div>
+              <div class="scribe-workers" id="scribe-workers">👷 4 frei</div>
+            </div>
+            <span class="badge-dot" id="badge-scribe"></span>
+          </div>
+
+          <div class="build-banner" id="build-banner">
+            <span id="build-banner-text">Bau-Modus aktiv</span>
+            <button class="btn btn-crimson btn-sm" id="btn-cancel-build">Abbrechen</button>
+          </div>
+
+          <div class="castle-controls">
+            <div class="ctrl-group">
+              <button class="map-ctrl-btn" id="btn-zoom-in" title="Vergrößern">+</button>
+              <button class="map-ctrl-btn" id="btn-zoom-out" title="Verkleinern">−</button>
+              <button class="map-ctrl-btn" id="btn-center" title="Zentrieren">⌖</button>
+            </div>
+            <div class="ctrl-group">
+              <button class="map-ctrl-btn" id="btn-quick-move" title="Schnell-Versetzen">↔</button>
+              <button class="map-ctrl-btn" id="btn-labels" title="Gebäudenamen & Status">🏷️</button>
+              <button class="map-ctrl-btn" id="btn-quests" title="Königliche Quests">
+                📜<span class="badge-dot" id="badge-quests"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="castle-fab-row" id="castle-fab-row">
+            <button class="castle-fab" id="btn-overview">
+              📊 Übersicht<span class="badge-dot" id="badge-overview"></span>
+            </button>
+            <button class="castle-fab castle-fab-primary" id="btn-toggle-build">🔨 Bauen</button>
+          </div>
+        </div>
+
+        <div class="build-drawer" id="build-drawer">
+          <div class="cat-tabs" id="cat-tabs"></div>
+          <div class="build-strip" id="build-strip"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="tracker">⏳ Tracker</button>
+      <button class="nav-btn" data-view="castle">🏰 Meine Burg</button>
+    </nav>
+
+    <!-- Modal Backdrop -->
+    <div class="modal-backdrop" id="modal-backdrop">
+      <div class="modal-box" id="modal-box">
+        <div class="modal-header">
+          <h3 id="modal-title">Info</h3>
+          <button class="btn btn-secondary btn-sm" id="btn-close-modal">✕</button>
+        </div>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3f2b1a"/>
+      <stop offset="100%" stop-color="#1e130b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7d36a"/>
+      <stop offset="100%" stop-color="#b88218"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="url(#gold)" stroke-width="12"/>
+  <!-- Keep Base -->
+  <path d="M128 388 L128 210 L166 210 L166 242 L206 242 L206 210 L306 210 L306 242 L346 242 L346 210 L384 210 L384 388 Z" fill="#cfc5b4" stroke="#5c4a35" stroke-width="8"/>
+  <!-- Upper Tower -->
+  <path d="M196 210 L196 130 L224 130 L224 156 L246 156 L246 130 L266 130 L266 156 L288 156 L288 130 L316 130 L316 210 Z" fill="#dfd6c5" stroke="#5c4a35" stroke-width="8"/>
+  <!-- Wooden Gate -->
+  <path d="M220 388 L220 318 A36 36 0 0 1 292 318 L292 388 Z" fill="#4f3018" stroke="#2b180a" stroke-width="6"/>
+  <!-- Crimson Banner -->
+  <line x1="256" y1="130" x2="256" y2="66" stroke="#f7d36a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M256 70 L328 88 L256 108 Z" fill="#b82424"/>
+</svg>
